@@ -1,1 +1,62 @@
+# -*- coding: utf-8 -*-
+# =============================================================================
+# Universidad Nacional Abierta y a Distancia - UNAD
+# Curso: Fundamentos de Programación (213022)
+# Fase 5 - Evaluación Final POA
+# Problema n.º 1: Clasificación del nivel de compromiso de clientes
+#                 en una plataforma digital
+# =============================================================================
 
+
+# -----------------------------------------------------------------------------
+# Función que clasifica el compromiso de UNA sesión.
+# Parámetros:
+#   duracion -> duración de la sesión en segundos (número entero)
+#   clics    -> número de clics realizados en la sesión (número entero)
+# Retorna una cadena de texto: "Alto", "Bajo" o "Medio".
+# -----------------------------------------------------------------------------
+def clasificar_compromiso(duracion, clics):
+    # Compromiso alto: se deben cumplir AMBAS condiciones (and)
+    if duracion > 180 and clics > 8:
+        return "Alto"
+    # Compromiso bajo: basta con que se cumpla UNA de las condiciones (or)
+    elif duracion < 60 or clics < 3:
+        return "Bajo"
+    # Cualquier otro caso es compromiso medio
+    else:
+        return "Medio"
+
+
+# -----------------------------------------------------------------------------
+# Datos iniciales: matriz (lista de listas) con 5 sesiones.
+# Formato de cada fila: [ID del cliente, duración en segundos, número de clics]
+# -----------------------------------------------------------------------------
+sesiones = [
+    [101, 240, 12],
+    [102, 45, 5],
+    [103, 120, 6],
+    [104, 200, 2],
+    [105, 180, 8],
+]
+
+# -----------------------------------------------------------------------------
+# Informe final
+# -----------------------------------------------------------------------------
+print("INFORME DE COMPROMISO DE LOS CLIENTES")
+print("-" * 36)
+
+# El ciclo for recorre la matriz fila por fila (una sesión en cada vuelta)
+for sesion in sesiones:
+    # Extracción de los datos de la fila mediante sus índices
+    id_cliente = sesion[0]   # columna 0: ID del cliente
+    duracion = sesion[1]     # columna 1: duración en segundos
+    clics = sesion[2]        # columna 2: número de clics
+
+    # Llamado a la función para obtener la clasificación de la sesión
+    compromiso = clasificar_compromiso(duracion, clics)
+
+    # Se muestra el ID del cliente y su clasificación final
+    print("ID del cliente:", id_cliente, "| Compromiso:", compromiso)
+
+print("-" * 36)
+print("Fin del informe")
